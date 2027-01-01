@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Arma3TacMapLibrary.Maps;
 using cTabWebApp.Messages.IntelFeed;
