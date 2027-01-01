@@ -1,0 +1,47 @@
+name: .NET Release
+
+on:
+  release:
+    types: [ "published" ]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 8.0.x
+
+    - name: Publish Linux x64/ReleaseCloud
+      run: dotnet publish --no-self-contained -f net8.0 -r linux-x64 -c ReleaseCloud cTabWebApp/cTabWebApp.csproj -o ctab-webapp-linux-x64
+
+    - name: Zip Linux x64/ReleaseCloud
+      run: zip -r ctab-webapp-linux-x64.zip ctab-webapp-linux-x64
+
+    - name: Publish Linux arm64/ReleaseCloud
+      run: dotnet publish --no-self-contained -f net8.0 -r linux-arm64 -c ReleaseCloud cTabWebApp/cTabWebApp.csproj -o ctab-webapp-linux-arm64
+
+    - name: Zip Linux arm64/ReleaseCloud
+      run: zip -r ctab-webapp-linux-arm64.zip ctab-webapp-linux-arm64
+
+    - name: Publish Windows/ReleaseSolo
+      run: dotnet publish --no-self-contained -f net8.0 -r win-x64 -c Release cTabWebApp/cTabWebApp.csproj -o ctab-webapp-single-user-win-x64
+
+    - name: Zip Windows/ReleaseSolo
+      run: zip -r ctab-webapp-single-user-win-x64.zip ctab-webapp-single-user-win-x64
+
+    - name: Upload release assets
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        gh release upload "${{ github.event.release.tag_name }}" \
+          ctab-webapp-linux-x64.zip \
+          ctab-webapp-linux-arm64.zip \
+          ctab-webapp-single-user-win-x64.zip \
+          --clobber
