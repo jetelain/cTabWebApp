@@ -1,3 +1,8 @@
+param(
+    [Parameter(Position = 0)]
+    [string]$cTabRepoPath = (Join-Path $PSScriptRoot '..\..\cTab')
+)
+
 function Update-ResxFiles {
     param (
         [xml]$resxEnglish,
@@ -39,10 +44,19 @@ function Update-ResxFiles {
 
 }
 
+$stringtablePath1 = Join-Path $cTabRepoPath '@cTab\addons\core\stringtable.xml'
+$stringtablePath2 = Join-Path $cTabRepoPath '@cTab\addons\messaging\stringtable.xml'
+
+foreach ($path in @($stringtablePath1, $stringtablePath2)) {
+    if (-not (Test-Path -Path $path -PathType Leaf)) {
+        throw "Stringtable file not found: '$path'. Pass -cTabRepoPath <path-to-cTab-repo>."
+    }
+}
+
 [xml]$resxEnglish = Get-Content $PSScriptRoot\SharedResource.resx -Encoding UTF8
 [xml]$resxFrench = Get-Content $PSScriptRoot\SharedResource.fr.resx -Encoding UTF8
-[xml]$stringtable1 = Get-Content $PSScriptRoot\..\..\@cTab\addons\core\stringtable.xml -Encoding UTF8
-[xml]$stringtable2 = Get-Content $PSScriptRoot\..\..\@cTab\addons\messaging\stringtable.xml -Encoding UTF8
+[xml]$stringtable1 = Get-Content $stringtablePath1 -Encoding UTF8
+[xml]$stringtable2 = Get-Content $stringtablePath2 -Encoding UTF8
 
 Update-ResxFiles -resxEnglish $resxEnglish -resxFrench $resxFrench -stringtable $stringtable1
 Update-ResxFiles -resxEnglish $resxEnglish -resxFrench $resxFrench -stringtable $stringtable2

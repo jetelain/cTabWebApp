@@ -2,7 +2,7 @@
 
 namespace cTabWebApp
 {
-    internal class MissionMessage : RecordableMessageBase
+    public class MissionMessage : RecordableMessageBase
     {
         public string WorldName { get; set; }
         public double Size { get; set; }

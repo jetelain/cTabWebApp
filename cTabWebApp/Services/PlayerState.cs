@@ -11,10 +11,10 @@ namespace cTabWebApp
     public class PlayerState
     {
         public int Id { get; internal set; }
-        internal MissionMessage LastMission { get; set; }
-        internal SetPositionMessage LastSetPosition { get; set; }
-        internal UpdateMarkersMessage LastUpdateMarkers { get; set; }
-        internal DevicesMessage LastDevices { get; set; }
+        public MissionMessage LastMission { get; internal set; }
+        public SetPositionMessage LastSetPosition { get; internal set; }
+        public UpdateMarkersMessage LastUpdateMarkers { get; internal set; }
+        public DevicesMessage LastDevices { get; internal set; }
         public string Token { get; internal set; }
         public string HashedKey { get; internal set; }
         public string KeyHostname { get; internal set; }
@@ -35,7 +35,7 @@ namespace cTabWebApp
             get { return ActiveArmaConnections + ActiveWebConnections; } 
         }
 
-        internal UpdateMessagesMessage LastUpdateMessages { get; set; }
+        public UpdateMessagesMessage LastUpdateMessages { get; internal set; }
         public bool IsAuthenticated { get; internal set; }
         public string SpectatorToken { get; internal set; }
         public UpdateMapMarkersMessage LastUpdateMapMarkers { get; internal set; }

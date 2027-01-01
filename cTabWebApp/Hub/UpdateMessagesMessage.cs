@@ -4,7 +4,7 @@ using cTabWebApp.Messaging;
 
 namespace cTabWebApp
 {
-    internal class UpdateMessagesMessage
+    public class UpdateMessagesMessage
     {
         public UpdateMessagesMessage()
         {

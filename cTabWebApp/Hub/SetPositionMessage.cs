@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace cTabWebApp
 {
-    internal class SetPositionMessage : RecordableMessageBase
+    public class SetPositionMessage : RecordableMessageBase
     {
         public double X { get; set; }
         public double Y { get; set; }
